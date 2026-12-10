@@ -4,12 +4,13 @@
     <meta charset="UTF-8" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0d0b1a" />
     <title>Leticia Azevedo</title>
     <!-- FONTS -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=El+Messiri&family=Hind:wght@300;400&family=Taviraj:ital,wght@0,300;1,400&family=Caveat:wght@400;600&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Antonio:wght@200;300;700&family=El+Messiri:wght@400;600&family=Hind:wght@300;400&family=Taviraj:ital,wght@0,300;1,400&family=Caveat:wght@400;600&display=swap"
       rel="stylesheet"
     />
     <!-- CSS -->
@@ -25,198 +26,99 @@
     <!-- JAVASCRIPT -->
     <script src="script.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Landing theme (loaded last so it wins over Tailwind preflight + style.css) -->
+    <link rel="stylesheet" href="landing.css" />
 
+    <link rel="preload" as="image" href="pictures/collage/sphere-1.png" />
     <link rel="icon" href="pictures/header.png" type="image" />
   </head>
 
-  <body class="bg-[#594545] text-[#FFF8EA] overflow-x-clip max-w-[100vw] bg-grid-pattern">
-
-    <!-- DESKTOP NAV -->
-    <nav
-      id="desktop-nav"
-      class="hidden md:flex items-center justify-between h-[10vh] w-full font-['El_Messiri'] text-[#594545] fixed top-0 left-0 z-30"
-    >
-      <div
-        id="logo-name"
-        class="ml-10 text-[19px] cursor-default text-[#594545] hover:text-[#AF8B8B] font-bold tracking-wider"
-      >
-        LA
-      </div>
-
-      <div class="nav-pill absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <ul id="navigation-bar" class="flex items-center space-x-6 text-[#594545]">
-          <li>
-            <a href="#about" class="text-[16px] transition-colors">
-              About me
-            </a>
-          </li>
-          <li>
-            <a href="#projects" class="text-[16px] transition-colors">
-              Projects
-            </a>
-          </li>
-          <li>
-            <a href="#contact-me" class="text-[16px] transition-colors">
-              Contact me
-            </a>
-          </li>
-        </ul>
-        <span class="nav-underline" aria-hidden="true"></span>
-      </div>
-
-      <div class="translate mr-10 bg-transparent border-0">
-        <img
-          src="pictures/translate-26.svg"
-          alt="Arrow icon"
-          id="translate-menu-icon"
-          class="icon-dark h-[24px] w-[24px] hover:scale-110 transition-transform"
-        />
-      </div>
-    </nav>
-
-    <!-- MOBILE NAV -->
-    <nav
-      id="mobile-nav"
-      class="md:hidden flex items-center justify-between h-[10vh] w-full fixed top-0 left-0 z-30 text-[#594545]"
-    >
-      <span id="logo-name" class="ml-10 font-['El_Messiri'] text-[19px] text-[#594545] hover:text-[#AF8B8B] font-bold">
-        LA
-      </span>
-
-      <div class="nav-pill absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-        <ul class="flex items-center gap-6 font-['El_Messiri']">
-          <li>
-            <a href="#projects" class="text-[15px] hover:text-[#AF8B8B] transition-colors">
-              Projects
-            </a>
-          </li>
-          <li>
-            <a href="#about" class="text-[15px] hover:text-[#AF8B8B] transition-colors">
-              About me
-            </a>
-          </li>
-        </ul>
-        <span class="nav-underline" aria-hidden="true"></span>
-      </div>
-
-      <button class="translate mr-10 flex">
-        <img
-          src="pictures/translate-26.svg"
-          alt="Translate"
-          id="translate-menu-icon"
-          class="icon-dark h-[22px] w-[22px] hover:scale-110 transition-transform"
-        />
-      </button>
-    </nav>
+  <body class="theme-dark bg-[#0d0b1a] text-[#f0eaf8] overflow-x-clip max-w-[100vw]">
 
     <!---------------------------- HERO ---------------------- -->
-    <section
-    id="hero-section"
-    class="relative flex flex-col md:flex-row w-full overflow-hidden hero-gradient-overlay bg-dot-pattern h-[100vh]"
-  >
+    <section id="hero-section" class="hero">
+      <div class="hero-inner">
+      <span class="hero-rule" aria-hidden="true"></span>
 
-    <div style="display:flex; align-items:center; width:100%; max-width:1100px; margin:0 auto; padding:0 48px; height:100%;">
-    <!-- TEXT COLUMN -->
-    <div class="flex flex-col justify-center h-full w-full md:w-1/2 z-20 pt-[10vh] md:pt-0">
-      <img
-      src="pictures/flower.svg"
-      alt=""
-      aria-hidden="true"
-      class="hero-flower-left pointer-events-none select-none absolute top-[65%] md:top-1/2 -translate-y-1/2 -left-[45%] lg:-left-[15%] md:h-[80vh] w-auto -z-10 opacity-0 hidden"
-    />
+      <!-- LEFT SIDEBAR -->
+      <div class="hero-side">
+        <span class="spark-side" aria-hidden="true"></span>
 
-      <!-- LABEL -->
-      <div class="flex items-center gap-4">
-        <span class="font-['El_Messiri'] text-[12px] md:text-[13px] tracking-[0.25em] uppercase text-[#AF8B8B]">
-          Web3 Solidity Developer
-        </span>
-        <span class="h-px w-14 md:w-24 bg-[#AF8B8B] opacity-60" aria-hidden="true"></span>
-      </div>
-
-      <!-- NAME -->
-      <h1 class="name flex flex-col text-6xl md:text-8xl leading-[0.95] tracking-tight font-['Taviraj'] text-[#594545] mt-4">
-        <span class="font-light">LETICIA</span>
-        <span class="italic">AZEVEDO</span>
-      </h1>
-
-      <!-- TAGLINE -->
-      <p class="mt-6 md:mt-8 text-[18px] md:text-[21px] font-['Hind'] font-light not-italic text-left text-[#594545]">
-        I write code that protects money.
-      </p>
-
-      <!-- SOCIAL ICONS -->
-      <div class="mt-8 lg:mt-12 flex gap-5">
-        <a
-          href="https://github.com/leticarolina"
-          target="_blank"
-          rel="noreferrer"
-          class="btn-ghost inline-flex items-center gap-2 px-3 py-2 justify-center glow-cyan-hover transition"
-        >
-          <img src="pictures/github.svg" alt="GitHub" class="h-8 w-8 icon-dark" />
-
+        <a href="#hero-section" class="brand" aria-label="Leticia Azevedo — home">
+          <img src="pictures/collage/sphere-2.png" alt="" />
+          LA
         </a>
 
-        <a
-          href="https://www.linkedin.com/in/leti-azevedo/"
-          target="_blank"
-          rel="noreferrer"
-          class="btn-ghost inline-flex items-center gap-2 px-3 py-2 justify-center glow-cyan-hover transition"
-        >
-          <img src="pictures/linkedin.svg" alt="LinkedIn" class="h-8 w-8 icon-dark" />
-        </a>
+        <div class="hero-intro">
+          <h1 class="hero-name">
+            <span>LETÍCIA</span>
+            <span>AZEVEDO</span>
+          </h1>
+          <p class="hero-role">TECHNICAL SOLUTIONS & BLOCKCHAIN BUILDER</p>
+          <p class="hero-tagline">I build, troubleshoot and make complex technology accessible.</p>
+        </div>
 
-        <a
-        href="https://x.com/letiweb3"
-        target="_blank"
-        rel="noreferrer"
-        class="btn-ghost inline-flex items-center gap-2 px-3 py-2 justify-center glow-cyan-hover transition"
-      >
-        <img src="pictures/x.svg" alt="X" class="h-8 w-8 icon-dark" />
-      </a>
+        <nav class="side-nav" aria-label="Sections">
+          <ul>
+            <li><a href="#projects"><span class="arrow">→</span>WORK</a></li>
+            <li><a href="#about"><span class="arrow">→</span>ABOUT</a></li>
+            <li><a href="#contact-me"><span class="arrow">→</span>CONTACT</a></li>
+          </ul>
+        </nav>
       </div>
 
-      <!-- CTA -->
-      <div class="mt-6 md:mt-8">
-        <a href="#projects" class="hero-cta inline-flex items-center gap-4 group">
-          <span class="font-['El_Messiri'] text-[13px] tracking-[0.2em] uppercase">Explore my work</span>
-          <span class="hero-cta-circle">&darr;</span>
-        </a>
+      <!-- COLLAGE -->
+      <div class="stage">
+        <div class="board">
+          <div class="sphere-glow"></div>
+
+          <img class="piece p-architecture" src="pictures/collage/collage-architecture.png" alt="" decoding="async" />
+          <img class="piece p-polaroid" src="pictures/collage/collage-polaroid.png" alt="" decoding="async" />
+          <a class="piece p-watcher" href="https://watcher-funds.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Watcher — live app">
+            <img src="pictures/collage/collage-watcher.png" alt="" decoding="async" />
+          </a>
+
+          <div class="sphere">
+            <div class="sphere-float">
+              <img class="sphere-cool" src="pictures/collage/sphere-1.png" alt="" fetchpriority="high" />
+              <img class="sphere-warm" src="pictures/collage/sphere-2.png" alt="" fetchpriority="high" />
+            </div>
+          </div>
+
+          <img class="piece p-identity" src="pictures/collage/collage-identity.png" alt="" decoding="async" />
+          <a class="piece p-experience" href="https://www.linkedin.com/in/leti-azevedo/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile">
+            <img src="pictures/collage/collage-experience.png" alt="" decoding="async" />
+          </a>
+          <a class="piece p-x" href="https://x.com/letiweb3" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter) profile">
+            <img src="pictures/collage/collage-x.png" alt="" decoding="async" />
+          </a>
+          <a class="piece p-hackathon" href="https://watcher-funds.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Hackathon project: Watcher live app">
+            <img src="pictures/collage/collage-hackathon.png" alt="" decoding="async" />
+          </a>
+          <a class="piece p-github" href="https://github.com/leticarolina" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <img src="pictures/collage/collage-github.png" alt="" decoding="async" />
+          </a>
+
+          <span class="spark s1"></span>
+          <span class="spark s2"></span>
+          <span class="spark s3"></span>
+          <span class="spark s4"></span>
+          <span class="spark s5"></span>
+        </div>
       </div>
-    </div>
 
-    <!-- IMAGE COLUMN -->
-
-    <div class="relative hidden md:flex md:justify-end w-full md:w-[40%] mt-8 ">
-      <img src="pictures/leticia.jpeg" alt="Portrait of Leticia" id="hero-img"
-      class="ml-auto block h-[62vh] w-auto max-w-[340px] object-cover object-top rounded-2xl opacity-90 hover:opacity-100 transition shadow-[0_8px_40px_rgba(58,38,38,0.25)]" />
-    </div>
-
-    <!-- HANDWRITTEN ANNOTATION -->
-    <span class="hero-annotation hidden lg:block absolute top-[15%] right-6" aria-hidden="true">
-      smart contracts /<br />real world impact
-    </span>
-    </div>
-
-    <!-- IMAGE COLUMN (mobile ONLY) -->
-<div class="absolute md:hidden w-full h-[40vh] mt-64">
-  <img
-    src="pictures/leticia.jpeg"
-    alt="Portrait of Leticia mobile"
-    class="absolute right-3 top-1/5 -translate-y-1/2 h-[40vh] w-auto object-cover rounded-xl opacity-90"
-  />
-</div>
-
-  </section>
-
+      <a href="#projects" class="explore">02 — EXPLORE <span class="down">↓</span></a>
+      </div>
+    </section>
 
     <!-------------PROJECTS SECTION ------------>
-    <section id="projects" class="grid place-items-center mb-12 bg-[#4a3535] py-4">
+    <section id="projects" class="grid place-items-center mb-12 bg-[#110e22] py-4">
       <!-- Title -->
       <div class="project-title text-center pt-20 pb-10">
-        <p class="pretitle text-[13px] text-[#AF8B8B] font-['El_Messiri'] tracking-[0.2em] uppercase">
+        <p class="pretitle text-[13px] text-[#8b7aa8] font-['El_Messiri'] tracking-[0.2em] uppercase">
           Explore my
         </p>
-        <h1 class="title text-[38px] font-['Antonio',sans-serif] font-bold text-[#FFF8EA]">
+        <h1 class="title text-[38px] font-['Antonio',sans-serif] font-bold text-[#f0eaf8]">
           Projects
         </h1>
       </div>
@@ -228,11 +130,11 @@
 
             <!-- Card: LockFi -->
             <div
-            class="glass-card w-[280px] h-[410px] m-5 p-3 relative border-[#FFF8EA]"
+            class="glass-card w-[280px] h-[410px] m-5 p-3 relative "
           >
             <!-- Hackathon badge -->
             <div class="absolute top-3 right-3 z-10">
-              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest" style="background: linear-gradient(90deg, rgba(255,248,234,0.12), rgba(175,139,139,0.18)); border: 2px solid rgba(255,248,234,0.35); color: #FFF8EA;">
+              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest" style="background: linear-gradient(90deg, rgba(124,92,191,0.35), rgba(201,184,232,0.18)); border: 1px solid rgba(201,184,232,0.45); color: #f0eaf8;">
                 🏆 Hackathon Winner
               </span>
             </div>
@@ -241,14 +143,14 @@
             >
               <!-- Title block -->
               <div
-                class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#4a3535]"
+                class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#110e22]"
               >
                 <span
                   class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
                   >Watcher</span
                 >
               </div>
-              <p class="px-2 mt-2 font-light text-left text-[14px] pb-2 text-[#FFF8EA]">
+              <p class="px-2 mt-2 font-light text-left text-[14px] pb-2 text-[#f0eaf8]">
                 Watcher detects suspicious withdrawal behavior on-chain and creates a reaction window before funds become irreversible. Your wallet gets one more chance.
                             </p>
               <div class="flex gap-4 justify-center mt-2">
@@ -277,21 +179,21 @@
 
         
         <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3 border-[#FFF8EA] "
+          class="glass-card w-[280px] h-[410px] m-5 p-3  "
         >
           <div
             class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
           >
             <!-- Title block -->
             <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#4a3535]"
+              class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#110e22]"
             >
               <span
                 class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
                 >Watchdog</span
               >
             </div>
-            <p class="px-3 font-light text-left text-[14px] pb-2 mt-2 text-[#FFF8EA]">
+            <p class="px-3 font-light text-left text-[14px] pb-2 mt-2 text-[#f0eaf8]">
               AI agents can now hold wallets and spend autonomously. Watchdog is the smart contract that enforces spending limits and prevents unauthorized payments before they land onchain.</p>
 
             <div class="flex gap-4 justify-center mt-2">
@@ -321,21 +223,21 @@
         </div>
 
         <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3 border-[#FFF8EA] "
+          class="glass-card w-[280px] h-[410px] m-5 p-3  "
         >
           <div
             class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
           >
             <!-- Title block -->
             <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#4a3535]"
+              class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#110e22]"
             >
               <span
                 class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple "
                 >Human Bond</span
               >
             </div>
-            <p class="px-3 font-light text-left text-[14px] pb-2 mt-2 text-[#FFF8EA]">
+            <p class="px-3 font-light text-left text-[14px] pb-2 mt-2 text-[#f0eaf8]">
               Two World ID verified humans, one ZK-onchain bond. Users earn TIME token as daily yield and unlock milestone NFTs as proof of relationship.
             </p>
 
@@ -367,21 +269,21 @@
 
 
         <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3 border-[#FFF8EA]"
+          class="glass-card w-[280px] h-[410px] m-5 p-3 "
         >
           <div
             class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
           >
             <!-- Title block -->
             <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center  bg-[#4a3535]"
+              class="w-[250px] h-[160px] card-title-box flex items-center justify-center  bg-[#110e22]"
             >
               <span
                 class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
                 >AZD Stablecoin</span
               >
             </div>
-            <p class="px-3 font-light text-left text-[14px] pb-2 mt-2 text-[#FFF8EA]">
+            <p class="px-3 font-light text-left text-[14px] pb-2 mt-2 text-[#f0eaf8]">
               A dex stablecoin backed by ETH and BTC, where users deposit collateral to mint AZD. The protocol maintains solvency through health-factor checks and liquidation logic.
             </p>
 
@@ -412,21 +314,21 @@
 
         <!-- Card -->
         <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3 border-[#FFF8EA]"
+          class="glass-card w-[280px] h-[410px] m-5 p-3 "
         >
           <div
             class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
           >
             <!-- Title block -->
             <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#4a3535]"
+              class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#110e22]"
             >
               <span
                 class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
                 >Web3 Raffle</span
               >
             </div>
-            <p class="px-3 font-light text-left text-[14px] pb-2 text-[#FFF8EA]">
+            <p class="px-3 font-light text-left text-[14px] pb-2 text-[#f0eaf8]">
               A decentralized raffle that runs itself. Solidity smart contracts handle entry and payouts, Chainlink VRF guarantees the draw is fair.
             </p>
 
@@ -459,21 +361,21 @@
 
         <!-- Card -->
         <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3 border-[#FFF8EA]"
+          class="glass-card w-[280px] h-[410px] m-5 p-3 "
         >
           <div
             class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
           >
             <!-- Title block -->
             <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center  bg-[#4a3535]"
+              class="w-[250px] h-[160px] card-title-box flex items-center justify-center  bg-[#110e22]"
             >
               <span
                 class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
                 >Blockchain Finder</span
               >
             </div>
-            <p class="px-3 font-light text-left text-[14px] pb-2 text-[#FFF8EA]">
+            <p class="px-3 font-light text-left text-[14px] pb-2 text-[#f0eaf8]">
               Built in 2023 while working as a Transaction Auditor at Binance. Paste any txID or deposit address and get the correct network instantly.
             </p>
 
@@ -521,7 +423,7 @@
                 >DeFi Stablecoin</span
               >
             </div>
-            <p class="px-3 font-light text-left text-[16px] pb-2 text-[#D1AEAE]">
+            <p class="px-3 font-light text-left text-[16px] pb-2 text-[#c9b8e8]">
               Coming soon… currently developing.
             </p>
             <div class="flex gap-4 justify-center mt-2">
@@ -563,7 +465,7 @@
     </section>
 
     <!-- ABOUT ME -->
-    <section id="about" class="relative py-16 bg-[#3a2626]">
+    <section id="about" class="relative py-16 bg-[#0d0b1a]">
       <div
         class="section-container max-w-5xl mx-auto px-6 md:flex md:items-start md:gap-10"
       >
@@ -572,11 +474,11 @@
         <div class="about-me-container flex-1">
           <div class="about-title text-center md:text-left mb-8">
             <p
-              class="pretitle text-[13px] text-[#AF8B8B] font-['El_Messiri'] tracking-[0.2em] uppercase"
+              class="pretitle text-[13px] text-[#8b7aa8] font-['El_Messiri'] tracking-[0.2em] uppercase"
             >
               Get To Know
             </p>
-            <h1 class="title text-[35px] font-['Antonio',sans-serif] font-bold text-[#FFF8EA]">
+            <h1 class="title text-[35px] font-['Antonio',sans-serif] font-bold text-[#f0eaf8]">
               About Me
             </h1>
           </div>
@@ -630,24 +532,24 @@
           </div>
 
           <!-- CV button -->
-          <div class="mt-10">
+          <!-- <div class="mt-10">
             <button
               class="btn-outline-cyan button-cv w-44 px-4 py-2"
             >
               Open my CV
             </button>
-          </div>
+          </div> -->
         </div>
       </div>
     </section>
 
-    <footer id="contact-me" class="mt-16 bg-[#3a2626] text-[#FFF8EA] border-t border-[rgba(255,248,234,0.10)]">
+    <footer id="contact-me" class="mt-16 bg-[#0d0b1a] text-[#f0eaf8] border-t border-[rgba(201,184,232,0.16)]">
       <div class="contact max-w-5xl mx-auto px-6 py-10">
         <div class="contact-title text-center mb-6">
-          <p class="pretitle text-[13px] text-[#AF8B8B] font-['El_Messiri'] tracking-[0.2em] uppercase">
+          <p class="pretitle text-[13px] text-[#8b7aa8] font-['El_Messiri'] tracking-[0.2em] uppercase">
             Get in touch
           </p>
-          <h1 class="title text-[32px] font-['Antonio',sans-serif] text-[#FFF8EA]">Contact me</h1>
+          <h1 class="title text-[32px] font-['Antonio',sans-serif] text-[#f0eaf8]">Contact me</h1>
         </div>
 
         <!-- Contact rows -->
@@ -663,7 +565,7 @@
             <p>
               <a
                 href="mailto:leticiac@email.com"
-                class="hover:underline underline-offset-4 hover:text-[#FFF8EA] transition-colors"
+                class="hover:underline underline-offset-4 hover:text-[#f0eaf8] transition-colors"
                 >Leticiac@email.com</a
               >
             </p>
@@ -678,7 +580,7 @@
               <a
                 href="https://www.linkedin.com/in/leti-azevedo/"
                 target="_blank"
-                class="hover:underline underline-offset-4 hover:text-[#FFF8EA] transition-colors"
+                class="hover:underline underline-offset-4 hover:text-[#f0eaf8] transition-colors"
                 >LinkedIn</a
               >
             </p>
@@ -691,18 +593,18 @@
             <ul id="navigation-bar-footer" class="flex gap-6">
               <li>
                 <a
-                  href="#desktop-nav"
-                  class="hover:underline underline-offset-4 hover:text-[#FFF8EA] transition-colors text-[#D1AEAE]"
+                  href="#hero-section"
+                  class="hover:underline underline-offset-4 hover:text-[#f0eaf8] transition-colors text-[#c9b8e8]"
                   >Home</a
                 >
               </li>
               <li>
-                <a href="#about" class="hover:underline underline-offset-4 hover:text-[#FFF8EA] transition-colors text-[#D1AEAE]"
+                <a href="#about" class="hover:underline underline-offset-4 hover:text-[#f0eaf8] transition-colors text-[#c9b8e8]"
                   >About</a
                 >
               </li>
               <li>
-                <a href="#projects" class="hover:underline underline-offset-4 hover:text-[#FFF8EA] transition-colors text-[#D1AEAE]"
+                <a href="#projects" class="hover:underline underline-offset-4 hover:text-[#f0eaf8] transition-colors text-[#c9b8e8]"
                   >Projects</a
                 >
               </li>
@@ -710,7 +612,7 @@
           </div>
         </nav>
 
-        <p class="copyright text-center text-[#9E7676] mt-6 text-[13px]">
+        <p class="copyright text-center text-[#8b7aa8] mt-6 text-[13px]">
           © 2026 Leticia Azevedo. All rights reserved.
         </p>
       </div>
@@ -718,6 +620,7 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", () => {
+        // sliding underline in the frosted pill
         document.querySelectorAll(".nav-pill").forEach((pill) => {
           const underline = pill.querySelector(".nav-underline");
           const links = pill.querySelectorAll("a");
