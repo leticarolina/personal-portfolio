@@ -54,6 +54,51 @@ body.theme-dark {
   pointer-events: none;
 }
 
+/* --------------------------------------------------------- atmosphere -- */
+
+/* stars (atmosphere.js); behind everything else in the hero */
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2.4s ease;
+}
+.atmosphere.is-ready { opacity: 1; }
+
+.star {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--color);
+  opacity: var(--alpha);
+}
+.star--twinkle { animation: star-twinkle var(--period) ease-in-out var(--offset) infinite; }
+
+/* hairline four-point rays */
+.star--accent::before,
+.star--accent::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  opacity: 0.6;
+}
+.star--accent::before {
+  width: 1px;
+  height: 20px;
+  background: linear-gradient(transparent, var(--color), transparent);
+}
+.star--accent::after {
+  width: 13px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color), transparent);
+}
+
 /* text + collage form one group that is always centered in the
    viewport, so any leftover space is split equally on both sides */
 .hero-inner {
@@ -336,42 +381,6 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   animation: crossfade 8s ease-in-out infinite alternate;
 }
 
-/* ✦ decorations */
-.spark {
-  position: absolute;
-  pointer-events: none;
-  z-index: 11;
-  line-height: 1;
-  color: var(--lavender);
-  animation: twinkle 3.6s ease-in-out infinite;
-  animation-delay: var(--d, 0s);
-}
-.spark::before { content: '✦'; }
-.spark.s1 { left: 0;   top: 34%; font-size: 14px; --d: 0s; }
-.spark.s2 { left: 50%; top: -1%; font-size: 10px; --d: 1.2s; color: var(--accent); }
-.spark.s3 { left: 97%; top: 26%; font-size: 18px; --d: .6s; }
-.spark.s4 { left: 33%; top: 93%; font-size: 11px; --d: 2s; color: var(--accent); }
-.spark.s5 { left: 99%; top: 88%; font-size: 13px; --d: 1.6s; }
-
-.hero-side .spark-side {
-  position: absolute;
-  right: 18%;
-  top: 22%;
-  color: var(--accent);
-  font-size: 12px;
-  animation: twinkle 4.2s ease-in-out infinite;
-}
-.hero-side .spark-side::before { content: '✦'; }
-.hero-side .spark-side::after {
-  content: '✦';
-  position: absolute;
-  left: -46px;
-  top: 64px;
-  font-size: 8px;
-  color: var(--lavender);
-  opacity: 0.6;
-}
-
 /* sidebar entrance */
 .hero-side > * {
   animation: rise 0.9s cubic-bezier(.2, .7, .2, 1) both;
@@ -393,9 +402,13 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   0%, 100% { opacity: 0.85; scale: 1; }
   50%      { opacity: 1;    scale: 1.06; }
 }
-@keyframes twinkle {
-  0%, 100% { opacity: 0.25; scale: 0.85; }
-  50%      { opacity: 0.95; scale: 1; }
+/* uneven on purpose: long rest, a brief dip, a softer second one */
+@keyframes star-twinkle {
+  0%, 38%, 100% { opacity: var(--alpha); }
+  47%           { opacity: calc(var(--alpha) * 0.3); }
+  55%           { opacity: calc(var(--alpha) * 0.9); }
+  63%           { opacity: calc(var(--alpha) * 0.55); }
+  78%           { opacity: var(--alpha); }
 }
 @keyframes nudge {
   0%, 100% { transform: translateY(0); }
@@ -431,7 +444,7 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   .hero-intro { margin: 8vh 0 0; padding-top: 0; }
   .hero-name { font-size: clamp(52px, 15vw, 88px); }
   .hero-role { font-size: 10px; letter-spacing: 0.14em; white-space: normal; }
-  .side-nav, .hero-side .spark-side { display: none; }
+  .side-nav { display: none; }
 
   .stage {
     position: absolute;
@@ -538,4 +551,265 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
 }
 .theme-dark .icon-light {
   filter: brightness(0) invert(0.85) sepia(0.4) hue-rotate(220deg);
+}
+
+
+/* ===================================================== PROJECTS (bento) == */
+
+.pj-heading {
+  font-family: 'Taviraj', serif;
+  font-weight: 300;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1.05;
+  color: var(--text);
+}
+.pj-lede {
+  margin-top: 10px;
+  font-family: 'El Messiri', sans-serif;
+  font-weight: 400; /* lightest weight El Messiri ships */
+  font-size: clamp(15px, 1.4vw, 19px);
+  color: rgba(169, 147, 214, 0.85);
+  /* light-on-dark text renders heavy on macOS; this draws thinner strokes */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.pj-grid {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 clamp(16px, 3vw, 32px) 20px;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(12px, 1.3vw, 18px);
+}
+
+.pj-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid rgba(201, 184, 232, 0.2);
+  background:
+    radial-gradient(120% 90% at 100% 100%, rgba(124, 92, 191, 0.16), transparent 55%),
+    linear-gradient(160deg, rgba(40, 30, 70, 0.55), rgba(18, 14, 34, 0.75));
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 18px 40px rgba(0, 0, 0, 0.35);
+  transition: border-color .3s, box-shadow .3s, transform .3s;
+}
+.pj-card:hover {
+  border-color: rgba(201, 184, 232, 0.42);
+  box-shadow: 0 0 28px rgba(124, 92, 191, 0.25), 0 18px 40px rgba(0, 0, 0, 0.4);
+  transform: translateY(-4px);
+}
+
+/* layout slots */
+.pj-watcher   { grid-column: span 7; }
+.pj-humanbond { grid-column: span 5; }
+.pj-watchdog  { grid-column: span 12; }
+.pj-small     { grid-column: span 4; }
+
+/* shared typography */
+.pj-body { position: relative; z-index: 2; }
+.pj-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Taviraj', serif;
+  font-weight: 300;
+  font-size: clamp(28px, 2.6vw, 40px);
+  line-height: 1.05;
+  color: var(--text);
+}
+.pj-title--sm { font-size: clamp(20px, 1.7vw, 24px); gap: 0; }
+.pj-spark { width: .6em; height: .6em; color: #b9a3ea; flex: none; filter: drop-shadow(0 0 8px rgba(185, 163, 234, .6)); }
+.pj-title-logo { width: .8em; height: auto; flex: none; }
+.pj-sub {
+  margin-top: 2px;
+  font-size: clamp(14px, 1.1vw, 16px);
+  color: #b49be6;
+}
+.pj-title--sm + .pj-sub { font-size: 14px; margin-top: 0; }
+.pj-desc {
+  margin-top: 10px;
+  max-width: 46ch;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: rgba(240, 234, 248, 0.82);
+}
+
+/* Stack line: the </> marker is real text in the same font, so it shares the words' baseline */
+.pj-tags {
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: rgba(201, 184, 232, 0.8);
+}
+.pj-tags span { white-space: nowrap; }
+/* plain-text stack, separated by middle dots */
+.pj-tags span + span::before { content: "·"; margin: 0 6px; }
+.pj-tags-icon {
+  margin-right: 8px;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  color: #a993d6;
+}
+
+/* Watcher award: pinned top-right, framed by laurels */
+.pj-award {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pj-award-text {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  text-shadow: 0 0 12px rgba(157, 127, 224, 0.6);
+}
+.pj-award-trophy { width: 17px; height: 17px; color: #e3cf9a; flex: none; filter: drop-shadow(0 0 6px rgba(227, 207, 154, 0.5)); }
+.pj-laurel { width: 13px; height: 26px; color: #b49be6; flex: none; filter: drop-shadow(0 0 6px rgba(157, 127, 224, 0.7)); }
+.pj-laurel--r { transform: scaleX(-1); }
+
+/* Watcher actions: soft boxed primary + bare text GitHub link */
+/* website buttons: flat dark violet */
+.pj-btn--soft {
+  background: #4a3868;
+  border: 1px solid rgba(160, 138, 205, 0.55);
+  color: #f3eefb;
+  font-weight: 500;
+}
+.pj-btn--soft:hover {
+  background: #57427a;
+  border-color: rgba(201, 184, 232, 0.8);
+  transform: translateY(-2px);
+}
+.pj-textlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 4px;
+  font-size: 14px;
+  color: #e6dcf7;
+  transition: color .2s;
+}
+.pj-textlink:hover { color: #fff; }
+.pj-textlink svg { width: 12px; height: 12px; }
+
+.pj-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.pj-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 9px;
+  font-size: 14px;
+  transition: transform .2s, background .2s, box-shadow .2s;
+}
+.pj-btn svg { width: 14px; height: 14px; }
+
+/* art slots */
+.pj-art { position: absolute; z-index: 1; pointer-events: none; }
+.pj-art img { width: 100%; height: auto; display: block; }
+
+/* ---- Watcher + Human Bond: share a row, so pin tags + buttons to the bottom
+   (same trick as the small cards) and they line up whatever the text length ---- */
+.pj-watcher, .pj-humanbond { display: flex; flex-direction: column; }
+.pj-watcher .pj-body, .pj-humanbond .pj-body { flex: 1; display: flex; flex-direction: column; }
+.pj-watcher .pj-tags, .pj-humanbond .pj-tags { margin-top: auto; padding-top: 12px; }
+
+/* ---- Watcher ---- */
+.pj-watcher { padding: 26px 26px 22px; }
+.pj-watcher .pj-body { max-width: 58%; }
+.pj-art--watcher {
+  right: 0;
+  top: calc(50% + 18px); /* clears the award pinned above */
+  width: 40%;
+  max-width: 300px;
+  transform: translateY(-50%);
+}
+.pj-art--watcher > img:first-child { filter: drop-shadow(0 0 30px rgba(124, 92, 191, 0.45)); }
+/* original Watcher logo (logo-creme) sits on the front pane, skewed to follow its perspective */
+.pj-art .pj-eye {
+  position: absolute;
+  left: 18.5%;
+  top: 41%;
+  width: 47%;
+  transform: skewY(16deg);
+}
+
+/* ---- Human Bond ---- */
+.pj-humanbond { padding: 24px 26px 22px; }
+.pj-humanbond .pj-body { max-width: 68%; }
+/* buttons sit side by side, allowed past the text column so they never stack */
+.pj-humanbond .pj-actions { flex-wrap: nowrap; width: max-content; max-width: calc(100% / 0.68); }
+.pj-humanbond .pj-title-logo { display: none; } /* shown on small screens only */
+.pj-art--humanbond {
+  right: 2%;
+  top: 50%;
+  width: 27.5%; /* ~10% smaller again */
+  transform: translateY(-50%) rotate(-8deg);
+  opacity: .9;
+}
+.pj-art--humanbond img { filter: drop-shadow(0 0 22px rgba(201, 184, 232, 0.45)); }
+
+/* ---- Watchdog ---- */
+.pj-watchdog {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.8fr) 1.3fr 1.5fr;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 28px;
+}
+.pj-art--watchdog { position: relative; }
+.pj-art--watchdog img {
+  max-width: 160px;
+  margin: 0 auto;
+  filter: drop-shadow(0 0 26px rgba(124, 92, 191, 0.45));
+}
+.pj-watchdog-head .pj-actions { margin-top: 12px; }
+.pj-watchdog-info {
+  padding-left: 24px;
+  border-left: 1px solid rgba(201, 184, 232, 0.22);
+}
+.pj-watchdog-info .pj-desc { margin-top: 0; }
+
+/* ---- Small cards ---- */
+.pj-small { padding: 18px 22px; display: flex; flex-direction: column; }
+.pj-small-head { display: flex; align-items: flex-start; gap: 12px; }
+.pj-small-head > div { flex: 1; min-width: 0; }
+.pj-small-icon { order: 2; width: 30px; height: 30px; color: #b49be6; flex: none; margin-top: 4px; filter: drop-shadow(0 0 8px rgba(124, 92, 191, 0.55)); }
+.pj-small .pj-desc { margin-top: 10px; font-size: 14px; }
+.pj-small .pj-tags { margin-top: auto; padding-top: 12px; }
+
+/* ---- responsive ---- */
+@media (max-width: 1100px) {
+  .pj-watcher, .pj-humanbond { grid-column: span 12; }
+  .pj-small { grid-column: span 6; }
+  .pj-small:last-child { grid-column: span 12; }
+  .pj-watcher .pj-body { max-width: 60%; }
+}
+@media (max-width: 860px) {
+  .pj-watchdog { grid-template-columns: 1fr; padding: 20px 22px; }
+  .pj-art--watchdog img { max-width: 120px; margin: 0; }
+  .pj-watchdog-info { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 700px) {
+  .pj-small, .pj-small:last-child { grid-column: span 12; }
+  .pj-watcher, .pj-humanbond { padding: 20px 18px; }
+  .pj-watcher .pj-body, .pj-humanbond .pj-body { max-width: none; }
+  .pj-art--watcher { position: relative; top: auto; right: auto; transform: none; width: 50%; margin: 6px auto 0; }
+  .pj-art--humanbond { display: none; }
+  .pj-humanbond .pj-title-logo { display: block; }
+  .pj-humanbond .pj-actions { flex-wrap: wrap; width: auto; max-width: none; }
+  .pj-award { position: static; margin-bottom: 10px; }
+  .pj-award-text { white-space: normal; }
 }

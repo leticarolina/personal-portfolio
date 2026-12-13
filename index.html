@@ -25,6 +25,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     <!-- JAVASCRIPT -->
     <script src="script.js" defer></script>
+    <script src="atmosphere.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Landing theme (loaded last so it wins over Tailwind preflight + style.css) -->
     <link rel="stylesheet" href="landing.css" />
@@ -37,13 +38,14 @@
 
     <!---------------------------- HERO ---------------------- -->
     <section id="hero-section" class="hero">
+      <!-- stars, filled by atmosphere.js -->
+      <div class="atmosphere" aria-hidden="true"></div>
+
       <div class="hero-inner">
       <span class="hero-rule" aria-hidden="true"></span>
 
       <!-- LEFT SIDEBAR -->
       <div class="hero-side">
-        <span class="spark-side" aria-hidden="true"></span>
-
         <a href="#hero-section" class="brand" aria-label="Leticia Azevedo — home">
           <img src="pictures/collage/sphere-2.png" alt="" />
           LA
@@ -98,358 +100,163 @@
           <a class="piece p-github" href="https://github.com/leticarolina" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
             <img src="pictures/collage/collage-github.png" alt="" decoding="async" />
           </a>
-
-          <span class="spark s1"></span>
-          <span class="spark s2"></span>
-          <span class="spark s3"></span>
-          <span class="spark s4"></span>
-          <span class="spark s5"></span>
         </div>
       </div>
 
-      <a href="#projects" class="explore">02 — EXPLORE <span class="down">↓</span></a>
+      <a href="#projects" class="explore"> EXPLORE <span class="down">↓</span></a>
       </div>
     </section>
 
     <!-------------PROJECTS SECTION ------------>
     <section id="projects" class="grid place-items-center mb-12 bg-[#110e22] py-4">
       <!-- Title -->
-      <div class="project-title text-center pt-20 pb-10">
+      <div class="project-title text-center pt-16 pb-8 px-4">
         <p class="pretitle text-[13px] text-[#8b7aa8] font-['El_Messiri'] tracking-[0.2em] uppercase">
           Explore my
         </p>
-        <h1 class="title text-[38px] font-['Antonio',sans-serif] font-bold text-[#f0eaf8]">
-          Projects
-        </h1>
+        <h1 class="title pj-heading">Projects</h1>
+        <p class="pj-lede">Technical solutions and tools across blockchain, infrastructure and real-world problems.</p>
       </div>
 
-      <!-- Cards grid -->
-      <div
-        class="projects-container flex justify-center flex-wrap px-4 py-5 w-full"
-      >
+      <!-- SVG sprite: shared icons -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 0c.6 6.4 5.6 11.4 12 12-6.4.6-11.4 5.6-12 12-.6-6.4-5.6-11.4-12-12C6.4 11.4 11.4 6.4 12 0z" fill="currentColor"/></symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+        <symbol id="i-trophy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3M12 14v3M8 20h8M9.5 17h5"/></g></symbol>
+        <symbol id="i-laurel" viewBox="0 0 20 40"><path d="M14 38Q2 22 10 3" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/><g fill="currentColor"><ellipse transform="translate(11.8 34.8) rotate(-48)" cy="-3.6" rx="1.5" ry="3.6"/><ellipse transform="translate(11.8 34.8) rotate(28)" cy="-3" rx="1.2" ry="3"/><ellipse transform="translate(8.6 28.1) rotate(-48)" cy="-3.6" rx="1.5" ry="3.6"/><ellipse transform="translate(8.6 28.1) rotate(28)" cy="-3" rx="1.2" ry="3"/><ellipse transform="translate(7 21.3) rotate(-48)" cy="-3.6" rx="1.5" ry="3.6"/><ellipse transform="translate(7 21.3) rotate(28)" cy="-3" rx="1.2" ry="3"/><ellipse transform="translate(7 14.1) rotate(-48)" cy="-3.6" rx="1.5" ry="3.6"/><ellipse transform="translate(7 14.1) rotate(28)" cy="-3" rx="1.2" ry="3"/><ellipse transform="translate(8.6 6.8) rotate(-48)" cy="-3.6" rx="1.5" ry="3.6"/><ellipse transform="translate(8.6 6.8) rotate(28)" cy="-3" rx="1.2" ry="3"/><ellipse cx="10.3" cy="1.8" rx="1.3" ry="2.6" transform="rotate(15 10.3 1.8)"/></g></symbol>
+      </svg>
 
-            <!-- Card: LockFi -->
-            <div
-            class="glass-card w-[280px] h-[410px] m-5 p-3 relative "
-          >
-            <!-- Hackathon badge -->
-            <div class="absolute top-3 right-3 z-10">
-              <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest" style="background: linear-gradient(90deg, rgba(124,92,191,0.35), rgba(201,184,232,0.18)); border: 1px solid rgba(201,184,232,0.45); color: #f0eaf8;">
-                🏆 Hackathon Winner
-              </span>
+      <!-- Cards grid (bento) -->
+      <div class="pj-grid">
+
+        <!-- ============ WATCHER (featured) ============ -->
+        <article class="pj-card pj-watcher">
+          <!-- Award: pinned top-right of the card, framed by laurels -->
+          <div class="pj-award">
+            <svg class="pj-laurel"><use href="#i-laurel"/></svg>
+            <p class="pj-award-text"><svg class="pj-award-trophy"><use href="#i-trophy"/></svg>1st Place · Monad Hackathon 2026</p>
+            <svg class="pj-laurel pj-laurel--r"><use href="#i-laurel"/></svg>
+          </div>
+          <div class="pj-body">
+            <h2 class="pj-title"><svg class="pj-spark"><use href="#i-sparkle"/></svg>Watcher</h2>
+            <p class="pj-sub">Onchain security infrastructure</p>
+            <p class="pj-desc">Watcher detects suspicious withdrawal behavior on-chain and creates a reaction window before funds become irreversible. Your wallet gets one more chance.</p>
+            <div class="pj-tags">
+              <b class="pj-tags-icon" aria-hidden="true">&lt;/&gt;</b>
+              <span>Solidity</span><span>Foundry</span><span>Security design</span>
             </div>
-            <div
-              class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
-            >
-              <!-- Title block -->
-              <div
-                class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#110e22]"
-              >
-                <span
-                  class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
-                  >Watcher</span
-                >
-              </div>
-              <p class="px-2 mt-2 font-light text-left text-[14px] pb-2 text-[#f0eaf8]">
-                Watcher detects suspicious withdrawal behavior on-chain and creates a reaction window before funds become irreversible. Your wallet gets one more chance.
-                            </p>
-              <div class="flex gap-4 justify-center mt-2">
-                <a
-                href="https://watcher-funds.vercel.app/"
-                target="_blank"
-                class="btn-primary-gradient px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Live
-              </a>
-              <a
-              href="https://github.com/leticarolina/watcher"
-              target="_blank"
-              class="btn-outline-cyan px-4 py-2 min-w-[90px] text-sm text-center"
-            >
-              Github
-            </a>
-              </div>
-              <div class="flex justify-center gap-2 mt-2">
-                <span class="tag-chip">MONAD HACKATON</span>
-               <span class="tag-chip">SOLIDITY</span>
-              </div>
+            <div class="pj-actions">
+              <a class="pj-btn pj-btn--soft" href="https://watcher-funds.vercel.app/" target="_blank" rel="noopener noreferrer">Live App<svg><use href="#i-arrow"/></svg></a>
+              <a class="pj-textlink" href="https://github.com/leticarolina/watcher" target="_blank" rel="noopener noreferrer">GitHub<svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
- 
+          <!-- Art: glass panes + eye drawn on the front pane -->
+          <div class="pj-art pj-art--watcher" aria-hidden="true">
+            <img src="pictures/collage/logo-background-watcher.png" alt="" loading="lazy" />
+            <img class="pj-eye" src="pictures/collage/logo-creme.png" alt="" loading="lazy" />
+          </div>
+        </article>
 
-        
-        <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3  "
-        >
-          <div
-            class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
-          >
-            <!-- Title block -->
-            <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#110e22]"
-            >
-              <span
-                class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
-                >Watchdog</span
-              >
+        <!-- ============ HUMAN BOND ============ -->
+        <article class="pj-card pj-humanbond">
+          <div class="pj-body">
+            <h2 class="pj-title"><img class="pj-title-logo" src="pictures/collage/logo-humanbond.png" alt="" />Human Bond</h2>
+            <p class="pj-sub">Identity &amp; integrations</p>
+            <p class="pj-desc">An identity-based protocol that enables two verified humans to establish an onchain bond, earn token rewards and unlock milestone NFTs. Built using World ID and Solidity.</p>
+            <div class="pj-tags">
+              <b class="pj-tags-icon" aria-hidden="true">&lt;/&gt;</b>
+              <span>World ID</span><span>Solidity</span><span>ERC-721</span>
             </div>
-            <p class="px-3 font-light text-left text-[14px] pb-2 mt-2 text-[#f0eaf8]">
-              AI agents can now hold wallets and spend autonomously. Watchdog is the smart contract that enforces spending limits and prevents unauthorized payments before they land onchain.</p>
-
-            <div class="flex gap-4 justify-center mt-2">
-              <a
-              href="https://watchdog-agent.vercel.app/"
-              target="_blank"
-              class="btn-primary-gradient px-4 py-2 min-w-[90px] text-sm text-center"
-            >
-              Live
-            </a>
-              <a
-                href="https://github.com/leticarolina/watchdog"
-                target="_blank"
-                class="btn-outline-cyan px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Github
-              </a>
-            </div>
-
-            <!-- Tags -->
-            <div class="flex justify-center gap-2 mt-2">
-              <span class="tag-chip">x402</span>
-              <span class="tag-chip">Stellar</span>
-              <span class="tag-chip">AI Infra</span>
+            <div class="pj-actions">
+              <a class="pj-btn pj-btn--soft" href="https://world.org/mini-app?app_id=app_bfc3261816aeadc589f9c6f80a98f5df" target="_blank" rel="noopener noreferrer">World Miniapp<svg><use href="#i-arrow"/></svg></a>
+              <a class="pj-textlink" href="https://github.com/leticarolina/worldid-marriage-protocol" target="_blank" rel="noopener noreferrer">GitHub<svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
-        </div>
+          <div class="pj-art pj-art--humanbond" aria-hidden="true">
+            <img src="pictures/collage/logo-humanbond.png" alt="" loading="lazy" />
+          </div>
+        </article>
 
-        <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3  "
-        >
-          <div
-            class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
-          >
-            <!-- Title block -->
-            <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#110e22]"
-            >
-              <span
-                class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple "
-                >Human Bond</span
-              >
-            </div>
-            <p class="px-3 font-light text-left text-[14px] pb-2 mt-2 text-[#f0eaf8]">
-              Two World ID verified humans, one ZK-onchain bond. Users earn TIME token as daily yield and unlock milestone NFTs as proof of relationship.
-            </p>
-
-            <div class="flex gap-4 justify-center mt-2">
-              <a
-              href="https://world.org/mini-app?app_id=app_bfc3261816aeadc589f9c6f80a98f5df"
-              target="_blank"
-              class="btn-primary-gradient px-4 py-2 min-w-[90px] text-sm text-center"
-            >
-              World Miniapp
-            </a>
-              <a
-                href="https://github.com/leticarolina/worldid-marriage-protocol"
-                target="_blank"
-                class="btn-outline-cyan px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Github
-              </a>
-            </div>
-
-            <!-- Tags -->
-            <div class="flex justify-center gap-2 mt-2">
-              <span class="tag-chip">Miniapp</span>
-              <span class="tag-chip">World ID</span>
-              <span class="tag-chip">Solidity</span>
+        <!-- ============ WATCHDOG (wide strip) ============ -->
+        <article class="pj-card pj-watchdog">
+          <div class="pj-art pj-art--watchdog" aria-hidden="true">
+            <img src="pictures/collage/Logo-watchdog.png" alt="" loading="lazy" />
+          </div>
+          <div class="pj-body pj-watchdog-head">
+            <h2 class="pj-title">Watchdog</h2>
+            <p class="pj-sub">AI agent infrastructure</p>
+            <div class="pj-actions">
+              <a class="pj-btn pj-btn--soft" href="https://watchdog-agent.vercel.app/" target="_blank" rel="noopener noreferrer">Live App<svg><use href="#i-arrow"/></svg></a>
+              <a class="pj-textlink" href="https://github.com/leticarolina/watchdog" target="_blank" rel="noopener noreferrer">GitHub<svg><use href="#i-arrow"/></svg></a>
             </div>
           </div>
-        </div>
-
-
-        <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3 "
-        >
-          <div
-            class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
-          >
-            <!-- Title block -->
-            <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center  bg-[#110e22]"
-            >
-              <span
-                class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
-                >AZD Stablecoin</span
-              >
-            </div>
-            <p class="px-3 font-light text-left text-[14px] pb-2 mt-2 text-[#f0eaf8]">
-              A dex stablecoin backed by ETH and BTC, where users deposit collateral to mint AZD. The protocol maintains solvency through health-factor checks and liquidation logic.
-            </p>
-
-            <div class="flex gap-4 justify-center">
-              <a
-                href="https://azd-delta.vercel.app/"
-                target="_blank"
-                class="btn-primary-gradient px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Live
-              </a>
-              <a
-                href="https://github.com/leticarolina/defi-stablecoin"
-                target="_blank"
-                class="btn-outline-cyan px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Github
-              </a>
-            </div>
-
-            <!-- Tags -->
-            <div class="flex justify-center gap-2 mt-2">
-              <span class="tag-chip">Solidity/foundry</span>
-              <span class="tag-chip">React/Next.js</span>
+          <div class="pj-body pj-watchdog-info">
+            <p class="pj-desc">Programmable spending limits for autonomous agents, with payment guardrails and policy enforcement built on Stellar (x402).</p>
+            <div class="pj-tags">
+              <b class="pj-tags-icon" aria-hidden="true">&lt;/&gt;</b>
+              <span>Stellar</span><span>x402</span><span>Smart contracts</span>
             </div>
           </div>
-        </div>
+        </article>
 
-        <!-- Card -->
-        <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3 "
-        >
-          <div
-            class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
-          >
-            <!-- Title block -->
-            <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center bg-[#110e22]"
-            >
-              <span
-                class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
-                >Web3 Raffle</span
-              >
+        <!-- ============ SMALL CARDS ============ -->
+        <article class="pj-card pj-small">
+          <header class="pj-small-head">
+            <svg class="pj-small-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="14" cy="10" r="6"/><path d="M9.5 14.5L3 21"/></g></svg>
+            <div>
+              <h3 class="pj-title pj-title--sm">Blockchain Finder</h3>
+              <p class="pj-sub">Technical solution</p>
             </div>
-            <p class="px-3 font-light text-left text-[14px] pb-2 text-[#f0eaf8]">
-              A decentralized raffle that runs itself. Solidity smart contracts handle entry and payouts, Chainlink VRF guarantees the draw is fair.
-            </p>
-
-            <div class="flex gap-4 justify-center mt-2">
-              <a
-                href="https://raffle-d-app.vercel.app/"
-                target="_blank"
-                class="btn-primary-gradient px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Live
-              </a>
-              <a
-                href="https://github.com/leticarolina/Raffle-dApp"
-                target="_blank"
-                class="btn-outline-cyan px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Github
-              </a>
-            </div>
-
-            <!-- Tags -->
-            <div class="flex justify-center gap-2">
-              <span class="tag-chip">Solidity</span>
-              <span class="tag-chip">Foundry</span>
-              <span class="tag-chip">React.js</span>
-            </div>
+          </header>
+          <p class="pj-desc">A tool to identify the correct blockchain network for 0x-hashes, reducing investigation time in support and operations.</p>
+          <div class="pj-tags">
+            <b class="pj-tags-icon" aria-hidden="true">&lt;/&gt;</b>
+            <span>TypeScript</span><span>Next.js</span><span>APIs</span>
           </div>
-        </div>
-  
-
-        <!-- Card -->
-        <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3 "
-        >
-          <div
-            class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
-          >
-            <!-- Title block -->
-            <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center  bg-[#110e22]"
-            >
-              <span
-                class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
-                >Blockchain Finder</span
-              >
-            </div>
-            <p class="px-3 font-light text-left text-[14px] pb-2 text-[#f0eaf8]">
-              Built in 2023 while working as a Transaction Auditor at Binance. Paste any txID or deposit address and get the correct network instantly.
-            </p>
-
-            <div class="flex gap-4 justify-center mt-2">
-              <a
-                href="https://blockchainfinder.site"
-                target="_blank"
-                class="btn-primary-gradient px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Live
-              </a>
-              <a
-                href="https://github.com/leticarolina/crypto-return"
-                target="_blank"
-                class="btn-outline-cyan px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Github
-              </a>
-            </div>
-
-            <!-- Tags -->
-            <div class="flex justify-center gap-2">
-              <span class="tag-chip">Frontend</span>
-              <span class="tag-chip">React/Next.js</span>
-            </div>
+          <div class="pj-actions">
+            <a class="pj-btn pj-btn--soft" href="https://blockchainfinder.site" target="_blank" rel="noopener noreferrer">Live App<svg><use href="#i-arrow"/></svg></a>
+            <a class="pj-textlink" href="https://github.com/leticarolina/crypto-return" target="_blank" rel="noopener noreferrer">GitHub<svg><use href="#i-arrow"/></svg></a>
           </div>
-        </div>
+        </article>
 
-
-
-        <!-- Coming soon (disabled) -->
-        <!--
-        <div
-          class="glass-card w-[280px] h-[410px] m-5 p-3"
-        >
-          <div
-            class="pt-2 flex flex-col h-[380px] justify-between items-center text-center"
-          >
-
-            <div
-              class="w-[250px] h-[160px] card-title-box flex items-center justify-center"
-            >
-              <span
-                class="text-left font-['Antonio',sans-serif] font-bold text-[55px] tracking-[1px] leading-none text-gradient-cyan-purple"
-                >DeFi Stablecoin</span
-              >
+        <article class="pj-card pj-small">
+          <header class="pj-small-head">
+            <svg class="pj-small-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v4c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 10v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4M5 14v4c0 1.7 3.1 3 7 3s7-1.3 7-3v-4"/></g></svg>
+            <div>
+              <h3 class="pj-title pj-title--sm">AZD Stablecoin</h3>
+              <p class="pj-sub">DeFi engineering</p>
             </div>
-            <p class="px-3 font-light text-left text-[16px] pb-2 text-[#c9b8e8]">
-              Coming soon… currently developing.
-            </p>
-            <div class="flex gap-4 justify-center mt-2">
-
-              <span
-                class="btn-disabled px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Live
-              </span>
-
-              <a
-                href="https://github.com/leticarolina/defi-stablecoin"
-                target="_blank"
-                class="btn-outline-cyan px-4 py-2 min-w-[90px] text-sm text-center"
-              >
-                Github
-              </a>
-            </div>
-
-            <div class="flex justify-center gap-2">
-              <span class="tag-chip">Solidity</span>
-              <span class="tag-chip">Foundry</span>
-              <span class="tag-chip">React.js</span>
-            </div>
+          </header>
+          <p class="pj-desc">An overcollateralized stablecoin backed by ETH and BTC. With health-factor checks and liquidation mechanisms designed to maintain protocol solvency.</p>
+          <div class="pj-tags">
+            <b class="pj-tags-icon" aria-hidden="true">&lt;/&gt;</b>
+            <span>Solidity</span><span>Foundry</span><span>DeFi</span>
           </div>
-        </div> -->
+          <div class="pj-actions">
+            <a class="pj-btn pj-btn--soft" href="https://azd-delta.vercel.app/" target="_blank" rel="noopener noreferrer">Live App<svg><use href="#i-arrow"/></svg></a>
+            <a class="pj-textlink" href="https://github.com/leticarolina/defi-stablecoin" target="_blank" rel="noopener noreferrer">GitHub<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
+        <article class="pj-card pj-small">
+          <header class="pj-small-head">
+            <svg class="pj-small-icon" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 7h18v3a2 2 0 0 0 0 4v3H3v-3a2 2 0 0 0 0-4z"/><path d="M12 9.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></g></svg>
+            <div>
+              <h3 class="pj-title pj-title--sm">Web3 Raffle</h3>
+              <p class="pj-sub">Foundational engineering</p>
+            </div>
+          </header>
+          <p class="pj-desc">A non-custodial raffle smart contract to practice secure, onchain development patterns.</p>
+          <div class="pj-tags">
+            <b class="pj-tags-icon" aria-hidden="true">&lt;/&gt;</b>
+            <span>Solidity</span><span>Next.js</span>
+          </div>
+          <div class="pj-actions">
+            <a class="pj-btn pj-btn--soft" href="https://raffle-d-app.vercel.app/" target="_blank" rel="noopener noreferrer">Live App<svg><use href="#i-arrow"/></svg></a>
+            <a class="pj-textlink" href="https://github.com/leticarolina/Raffle-dApp" target="_blank" rel="noopener noreferrer">GitHub<svg><use href="#i-arrow"/></svg></a>
+          </div>
+        </article>
+
       </div>
 
 
