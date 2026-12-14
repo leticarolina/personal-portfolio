@@ -26,6 +26,7 @@
     <!-- JAVASCRIPT -->
     <script src="script.js" defer></script>
     <script src="atmosphere.js" defer></script>
+    <script src="collage-drag.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Landing theme (loaded last so it wins over Tailwind preflight + style.css) -->
     <link rel="stylesheet" href="landing.css" />
@@ -75,7 +76,9 @@
           <div class="sphere-glow"></div>
 
           <img class="piece p-architecture" src="pictures/collage/collage-architecture.png" alt="" decoding="async" />
-          <img class="piece p-polaroid" src="pictures/collage/collage-polaroid.png" alt="" decoding="async" />
+          <a class="piece p-polaroid" href="#about" aria-label="About me">
+            <img src="pictures/collage/collage-polaroid.png" alt="" decoding="async" />
+          </a>
           <a class="piece p-watcher" href="https://watcher-funds.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Watcher — live app">
             <img src="pictures/collage/collage-watcher.png" alt="" decoding="async" />
           </a>
@@ -115,7 +118,7 @@
           Explore my
         </p>
         <h1 class="title pj-heading">Projects</h1>
-        <p class="pj-lede">Technical solutions and tools across blockchain, infrastructure and real-world problems.</p>
+        <p class="pj-lede">Technical solutions and tools built to solve real-world problems.</p>
       </div>
 
       <!-- SVG sprite: shared icons -->
@@ -208,7 +211,7 @@
               <p class="pj-sub">Technical solution</p>
             </div>
           </header>
-          <p class="pj-desc">A tool to identify the correct blockchain network for 0x-hashes, reducing investigation time in support and operations.</p>
+          <p class="pj-desc">Built while working as a Transaction Auditor at Binance to simplify blockchain network identification and reduce investigation time.</p>
           <div class="pj-tags">
             <b class="pj-tags-icon" aria-hidden="true">&lt;/&gt;</b>
             <span>TypeScript</span><span>Next.js</span><span>APIs</span>
@@ -246,7 +249,7 @@
               <p class="pj-sub">Foundational engineering</p>
             </div>
           </header>
-          <p class="pj-desc">A non-custodial raffle smart contract to practice secure, onchain development patterns.</p>
+          <p class="pj-desc">A decentralized raffle with automated payouts and verifiable randomness powered by Chainlink VRF.</p>
           <div class="pj-tags">
             <b class="pj-tags-icon" aria-hidden="true">&lt;/&gt;</b>
             <span>Solidity</span><span>Next.js</span>
@@ -272,156 +275,144 @@
     </section>
 
     <!-- ABOUT ME -->
-    <section id="about" class="relative py-16 bg-[#0d0b1a]">
-      <div
-        class="section-container max-w-5xl mx-auto px-6 md:flex md:items-start md:gap-10"
-      >
+    <section id="about" class="ab">
+      <div class="ab-panel">
 
-        <!-- Text + boxes -->
-        <div class="about-me-container flex-1">
-          <div class="about-title text-center md:text-left mb-8">
-            <p
-              class="pretitle text-[13px] text-[#8b7aa8] font-['El_Messiri'] tracking-[0.2em] uppercase"
-            >
-              Get To Know
-            </p>
-            <h1 class="title text-[35px] font-['Antonio',sans-serif] font-bold text-[#f0eaf8]">
-              About Me
-            </h1>
+        <!-- Intro: polaroid + text -->
+        <div class="ab-intro">
+          <div class="ab-photo">
+            <img src="pictures/collage/collage-polaroid.png" alt="Portrait of Leticia Azevedo" loading="lazy" />
           </div>
 
-          <!-- Timeline -->
-          <div class="timeline">
-            <div class="timeline-item">
-              <div class="timeline-content">
-                <span class="timeline-label"><span class="timeline-dot"></span>2021-2023 — Binance</span>
-                <p class="timeline-title">Transaction Auditor</p>
-                <p class="timeline-body">Spent two years watching money disappear onchain, failed deposits, scams patterns. Auditing real transactions at scale taught me exactly how onchain systems fail.</p>
+          <div class="ab-text">
+            <p class="ab-eyebrow">Get to know me</p>
+            <h1 class="ab-title">About <em>Me</em></h1>
+            <p class="ab-lead">I'm working across software, blockchain, SaaS, and people.</p>
+            <p class="ab-sub">I build, solve, and support real-world technical solutions, from prototypes and integrations to developer enablement and problem solving.</p>
+
+            <div class="ab-pillars">
+              <div class="ab-pillar">
+                <svg class="ab-pillar-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <h3>Build &amp; Solve</h3>
+                <p>Turn real-world problems into working solutions.</p>
               </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-content">
-                <span class="timeline-label"><span class="timeline-dot"></span>2024 — OKX</span>
-                <p class="timeline-title">Senior Crypto Support</p>
-                <p class="timeline-body">Deepened my understanding of wallet infrastructure, cross-chain behavior, and what happens when users interact with systems that weren't built with them in mind.</p>
+              <div class="ab-pillar">
+                <svg class="ab-pillar-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21M8 10.5l2 2 3.5-4"/></g></svg>
+                <h3>Technical Solutions</h3>
+                <p>Investigate complex systems, integrations and technical challenges.</p>
               </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-content">
-                <span class="timeline-label"><span class="timeline-dot"></span>2024 — First Smart Contract deployed</span>
-                <p class="timeline-title">Started building in Solidity</p>
-                <p class="timeline-body">Decided to build the systems instead of watching them break.</p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-content">
-                <span class="timeline-label"><span class="timeline-dot"></span>2025 — Smart Contract Developer</span>
-                <p class="timeline-title">Three protocols, one year</p>
-                <p class="timeline-body">Deployed a Chainlink-integrated raffle, an overcollateralized stablecoin with liquidation logic, and an identity protocol on World Chain mainnet.</p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-content">
-                <span class="timeline-label"><span class="timeline-dot"></span>2026 — Monad Hackathon</span>
-                <p class="timeline-title inline-flex items-center gap-2">
-                  🏆 1st place with LockFi
-                </p>
-                <p class="timeline-body">Built a security vault that catches suspicious withdrawals before they execute. Everything I learned watching money get stolen went into this project.</p>
-              </div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-content">
-                <span class="timeline-label"><span class="timeline-dot timeline-dot--now"></span>Now</span>
-                <p class="timeline-title">Building security infrastructure for onchain systems</p>
-                <p class="timeline-body">Based in Brazil, building globally. When I'm not at the terminal, you'll find on the beach or playing tennis.</p>
+              <div class="ab-pillar">
+                <svg class="ab-pillar-icon" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="9" r="2.2"/><circle cx="19" cy="9" r="2.2"/><path d="M6.5 20v-1.5a5.5 5.5 0 0 1 11 0V20M1.5 18.5v-.5A3.5 3.5 0 0 1 5 14.5M22.5 18.5v-.5a3.5 3.5 0 0 0-3.5-3.5"/></g></svg>
+                <h3>Enablement</h3>
+                <p>Simplify technical concepts, share knowledge and help developers to build. </p>
               </div>
             </div>
           </div>
-
-          <!-- CV button -->
-          <!-- <div class="mt-10">
-            <button
-              class="btn-outline-cyan button-cv w-44 px-4 py-2"
-            >
-              Open my CV
-            </button>
-          </div> -->
         </div>
+
+        <!-- Constellation: one curved line through every moment; each block sits under its own star.
+             --y is the star's height in px inside the 120px band and must match the path below. -->
+        <div class="ab-constellation">
+          <svg class="ab-lines" viewBox="0 0 1000 120" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="ab-fade" x1="0" x2="1" y1="0" y2="0">
+                <stop offset="0" stop-color="#c9b8e8" stop-opacity="0"/>
+                <stop offset=".08" stop-color="#c9b8e8" stop-opacity=".85"/>
+                <stop offset=".92" stop-color="#c9b8e8" stop-opacity=".85"/>
+                <stop offset="1" stop-color="#c9b8e8" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <path class="ab-line-echo" d="M-40,109 C-16.7,105.3 43.3,96.3 100,87 C156.7,77.7 233.3,63.7 300,53 C366.7,42.3 433.3,21.7 500,23 C566.7,24.3 633.3,59.0 700,61 C766.7,63.0 843.3,36.3 900,35 C956.7,33.7 1016.7,50.0 1040,53"/>
+            <path class="ab-line-main" d="M-40,100 C-16.7,96.3 43.3,87.3 100,78 C156.7,68.7 233.3,54.7 300,44 C366.7,33.3 433.3,12.7 500,14 C566.7,15.3 633.3,50.0 700,52 C766.7,54.0 843.3,27.3 900,26 C956.7,24.7 1016.7,41.0 1040,44"/>
+          </svg>
+
+          <ol class="ab-moments">
+            <li class="ab-moment" style="--y: 78px">
+              <span class="ab-star"></span>
+              <h3>Binance</h3>
+              <p>Transaction investigations and onchain security.</p>
+              <span class="ab-tag">Operations &amp; Security</span>
+            </li>
+            <li class="ab-moment" style="--y: 44px">
+              <span class="ab-star"></span>
+              <h3>OKX</h3>
+              <p>Wallet infrastructure and user operations.</p>
+              <span class="ab-tag">Crypto Support</span>
+            </li>
+            <li class="ab-moment ab-moment--peak" style="--y: 14px">
+              <span class="ab-star"></span>
+              <h3>Web3 Builder</h3>
+              <p>Smart contracts, prototypes, and hackathon products.</p>
+              <span class="ab-tag">Onchain Development</span>
+            </li>
+            <li class="ab-moment" style="--y: 52px">
+              <span class="ab-star"></span>
+              <h3>Braze</h3>
+              <p>SaaS support, APIs, and product troubleshooting.</p>
+              <span class="ab-tag">SaaS &amp; Product Support</span>
+            </li>
+            <li class="ab-moment" style="--y: 26px">
+              <span class="ab-star"></span>
+              <h3>Hedera</h3>
+              <p>Developer enablement, community, and ecosystem work.</p>
+              <span class="ab-tag">Blockchain Ecosystem</span>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Skills strip -->
+        <div class="ab-skills">
+          <p class="ab-skills-label">Skills</p>
+          <ul>
+            <li>Technical problem solving</li>
+            <li>Integrations &amp; APIs</li>
+            <li>Onchain development</li>
+            <li>Developer enablement</li>
+            <li>Cross-functional communication</li>
+          </ul>
+        </div>
+
       </div>
     </section>
 
-    <footer id="contact-me" class="mt-16 bg-[#0d0b1a] text-[#f0eaf8] border-t border-[rgba(201,184,232,0.16)]">
-      <div class="contact max-w-5xl mx-auto px-6 py-10">
-        <div class="contact-title text-center mb-6">
-          <p class="pretitle text-[13px] text-[#8b7aa8] font-['El_Messiri'] tracking-[0.2em] uppercase">
-            Get in touch
-          </p>
-          <h1 class="title text-[32px] font-['Antonio',sans-serif] text-[#f0eaf8]">Contact me</h1>
+    <footer id="contact-me" class="ft">
+      <div class="ft-inner">
+        <!-- the original sphere between two hairlines -->
+        <div class="ft-mark" aria-hidden="true">
+          <span class="ft-rule"></span>
+          <img src="pictures/collage/sphere-2.png" alt="" loading="lazy" />
+          <span class="ft-rule"></span>
         </div>
 
-        <!-- Contact rows -->
-        <div
-          class="contact-info-container max-w-xl mx-auto flex flex-col sm:flex-row items-center justify-center gap-6 contact-glass-box p-6"
-        >
-          <div class="contact-email-container inline-flex items-center gap-3">
-            <img
-              src="pictures/email.svg"
-              alt="Email icon"
-              class="icons h-[45px] icon-light"
-            />
-            <p>
-              <a
-                href="mailto:leticiac@email.com"
-                class="hover:underline underline-offset-4 hover:text-[#f0eaf8] transition-colors"
-                >Leticiac@email.com</a
-              >
-            </p>
-          </div>
-          <div class="contact-email-container inline-flex items-center gap-3">
-            <img
-              src="pictures/linkedin.svg"
-              alt="LinkedIn icon"
-              class="icons h-[42px] icon-light"
-            />
-            <p>
-              <a
-                href="https://www.linkedin.com/in/leti-azevedo/"
-                target="_blank"
-                class="hover:underline underline-offset-4 hover:text-[#f0eaf8] transition-colors"
-                >LinkedIn</a
-              >
-            </p>
-          </div>
-        </div>
+        <h2 class="ft-title">Let's Connect</h2>
+        <p class="ft-tagline">Based in Brazil · Building globally</p>
 
-        <!-- Footer nav -->
-        <nav class="mt-8">
-          <div class="footer-nav flex justify-center">
-            <ul id="navigation-bar-footer" class="flex gap-6">
-              <li>
-                <a
-                  href="#hero-section"
-                  class="hover:underline underline-offset-4 hover:text-[#f0eaf8] transition-colors text-[#c9b8e8]"
-                  >Home</a
-                >
-              </li>
-              <li>
-                <a href="#about" class="hover:underline underline-offset-4 hover:text-[#f0eaf8] transition-colors text-[#c9b8e8]"
-                  >About</a
-                >
-              </li>
-              <li>
-                <a href="#projects" class="hover:underline underline-offset-4 hover:text-[#f0eaf8] transition-colors text-[#c9b8e8]"
-                  >Projects</a
-                >
-              </li>
-            </ul>
-          </div>
-        </nav>
+        <ul class="ft-social">
+          <li>
+            <a href="mailto:leticiac@email.com">
+              <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></g></svg><span>Email</span><svg class="ft-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/leti-azevedo/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 10v9M5 5.5v.01M10 19v-9M10 13.5a3.5 3.5 0 0 1 7 0V19"/></g></svg><span>LinkedIn</span><svg class="ft-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/leticarolina" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></g></svg><span>GitHub</span><svg class="ft-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+          <li>
+            <a href="https://x.com/letiweb3" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+              <svg viewBox="0 0 24 24"><path fill="currentColor" d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77zm-1.08 16.2h1.7L7.4 4.72H5.57z"/></svg><svg class="ft-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </li>
+        </ul>
+      </div>
 
-        <p class="copyright text-center text-[#8b7aa8] mt-6 text-[13px]">
-          © 2026 Leticia Azevedo. All rights reserved.
-        </p>
+      <div class="ft-bottom">
+        <p>© 2026 Letícia Azevedo</p>
       </div>
     </footer>
 

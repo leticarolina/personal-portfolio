@@ -58,10 +58,10 @@ window.addEventListener("load", () => {
   //   opacity: 0, y: 40, stagger: 0.10, duration: 0.6, ease: "power3.out",
   // });
 
-  // About skill boxes
-  gsap.from(".box-details-container", {
-    scrollTrigger: { trigger: "#about", start: "top 80%" },
-    opacity: 0, y: 20, stagger: 0.10, duration: 0.6, ease: "power2.out",
+  // About: constellation moments light up one after another
+  gsap.from(".ab-moment", {
+    scrollTrigger: { trigger: ".ab-constellation", start: "top 85%" },
+    opacity: 0, y: 16, stagger: 0.12, duration: 0.6, ease: "power2.out",
   });
 
   // Nav slide in
