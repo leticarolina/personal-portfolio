@@ -27,6 +27,7 @@
     <script src="script.js" defer></script>
     <script src="atmosphere.js" defer></script>
     <script src="collage-drag.js" defer></script>
+    <script src="sphere-liquid.js" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Landing theme (loaded last so it wins over Tailwind preflight + style.css) -->
     <link rel="stylesheet" href="landing.css" />
@@ -83,10 +84,10 @@
             <img src="pictures/collage/collage-watcher.png" alt="" decoding="async" />
           </a>
 
-          <div class="sphere">
+          <div class="sphere" data-liquid-speed="1.15" data-liquid-intensity="1" data-liquid-sharpen="0.35">
             <div class="sphere-float">
               <img class="sphere-cool" src="pictures/collage/sphere-1.png" alt="" fetchpriority="high" />
-              <img class="sphere-warm" src="pictures/collage/sphere-2.png" alt="" fetchpriority="high" />
+              <img class="sphere-warm" src="pictures/collage/sphere-2.webp" alt="" fetchpriority="high" />
             </div>
           </div>
 

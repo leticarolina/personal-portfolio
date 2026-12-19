@@ -393,6 +393,20 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   animation: crossfade 8s ease-in-out infinite alternate;
 }
 
+/* liquid shader (sphere-liquid.js): canvas over the images, revealed once its
+   first frame is drawn. It sits inside .sphere-float, so it keeps the float. */
+.sphere-float .sphere-liquid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+.sphere.is-liquid .sphere-liquid { opacity: 1; }
+/* images drop out only after the canvas is fully opaque, so there's no dip */
+.sphere.is-liquid .sphere-float img { opacity: 0; animation: none; transition: opacity 0s 0.8s; }
+
 /* sidebar entrance */
 .hero-side > * {
   animation: rise 0.9s cubic-bezier(.2, .7, .2, 1) both;
@@ -444,7 +458,9 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
-  .sphere-float .sphere-warm { opacity: 0.5; }
+  /* static fallback: the original sphere-2 image, nothing else */
+  .sphere-float .sphere-warm { opacity: 1; }
+  .sphere-float .sphere-cool { visibility: hidden; }
 }
 
 /* ------------------------------------------------------- responsive -- */
