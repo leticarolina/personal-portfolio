@@ -48,10 +48,19 @@ body.theme-dark {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    radial-gradient(ellipse 60% 70% at 66% 52%, rgba(124, 92, 191, 0.16) 0%, transparent 70%),
-    radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, var(--bg) 100%);
+  background: radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, var(--bg) 100%);
   pointer-events: none;
+}
+/* purple ambient light behind the collage: kept dark on load and faded in as
+   the sphere settles, so there's no bright patch waiting where the sphere will be */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 70% at 66% 52%, rgba(124, 92, 191, 0.16) 0%, transparent 70%);
+  pointer-events: none;
+  animation: glow-in 1.7s ease-out 0.9s backwards;
 }
 
 /* --------------------------------------------------------- atmosphere -- */
@@ -196,7 +205,7 @@ body.theme-dark {
 .hero-role {
   margin-top: 22px;
   font-family: 'El Messiri', sans-serif;
-  font-size: 11.5px;
+  font-size: 13.5px;
   letter-spacing: 0.2em;
   white-space: nowrap;
   text-transform: uppercase;
@@ -308,7 +317,7 @@ body.theme-dark {
   -webkit-user-drag: none;
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45)) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.3));
   transition: scale 0.4s cubic-bezier(.2, .7, .2, 1), filter 0.4s ease;
-  animation: piece-in 1s cubic-bezier(.2, .7, .2, 1) both;
+  animation: piece-in 0.6s cubic-bezier(.25, 1.25, .4, 1) both;
   animation-delay: var(--d, 0s);
 }
 .piece:hover {
@@ -330,17 +339,17 @@ body.theme-dark {
 
 /* positions are % of the board (1000 × 820 design units).
    Visible sphere ≈ 600 units wide, centered at (470, 410). */
-.p-architecture { width: 43%;   left: 3%;   top: 0;     rotate: -3deg; z-index: 1; --d: .15s; }
-.p-watcher      { width: 43%;   left: 56%;  top: 2.4%;  z-index: 5;    --d: .35s;
+.p-architecture { width: 43%;   left: 3%;   top: 0;     rotate: -3deg; z-index: 1; --d: 2.94s; }
+.p-watcher      { width: 43%;   left: 56%;  top: 2.4%;  z-index: 5;    --d: 3.30s;
                   border-radius: 12px;
                   filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5)); }
-.p-identity     { width: 36.5%; left: 64.7%; top: 26%;   rotate: 2deg;  z-index: 12; --d: .5s; }
-.p-polaroid     { width: 27%;   left: 69%;  top: 58%;   rotate: 4deg;  z-index: 2; --d: .45s; }
-.p-experience   { width: 24.5%; left: 3%;   top: 40%;   rotate: -2deg; z-index: 13; --d: .6s; }
-.p-x            { width: 22.7%; left: 24.3%; top: 77%;    rotate: 0deg;  z-index: 16; --d: .9s;
+.p-identity     { width: 36.5%; left: 64.7%; top: 26%;   rotate: 2deg;  z-index: 12; --d: 3.48s; }
+.p-polaroid     { width: 27%;   left: 69%;  top: 58%;   rotate: 4deg;  z-index: 2; --d: 3.66s; }
+.p-experience   { width: 24.5%; left: 3%;   top: 40%;   rotate: -2deg; z-index: 13; --d: 2.76s; }
+.p-x            { width: 9.3%; left: 30.8%; top: 79.2%;    rotate: 0deg;  z-index: 16; --d: 2.58s;
                   filter: none; }
-.p-hackathon    { width: 30%;   left: 42%;  top: 75%;   rotate: 3deg;  z-index: 14; --d: .7s; }
-.p-github       { width: 20%;   left: 40%;  top: 2%;    rotate: -6deg; z-index: 15; --d: .8s; }
+.p-hackathon    { width: 30%;   left: 42%;  top: 75%;   rotate: 3deg;  z-index: 14; --d: 2.40s; }
+.p-github       { width: 20%;   left: 40%;  top: 2%;    rotate: -6deg; z-index: 15; --d: 3.12s; }
 /* clickable collage pieces (GitHub, Experience → LinkedIn, Watcher + Hackathon → live app, X → Twitter, Polaroid → About) */
 a.piece img     { display: block; width: 100%; height: auto; }
 .p-watcher img  { border-radius: 12px; }
@@ -351,14 +360,16 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   position: absolute;
   left: 47%;
   top: 50%;
-  width: 92%;
+  width: 84%;
   aspect-ratio: 1;
   translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(124, 92, 191, 0.55) 0%, rgba(124, 92, 191, 0.18) 38%, transparent 68%);
+  background: radial-gradient(circle, rgba(124, 92, 191, 0.22) 0%, rgba(124, 92, 191, 0.07) 36%, transparent 62%);
   filter: blur(30px);
   z-index: 0;
-  animation: glow-breathe 8s ease-in-out infinite;
+  animation:
+    glow-breathe 8s ease-in-out infinite,
+    glow-in 1.7s ease-out 0.9s backwards;
   pointer-events: none;
 }
 
@@ -372,7 +383,7 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   translate: -50% -50%;
   z-index: 10; /* in front of architecture, watcher, polaroid; behind identity, experience, hackathon */
   pointer-events: none;
-  animation: piece-in-center 1.2s cubic-bezier(.2, .7, .2, 1) both;
+  animation: sphere-rise 1.7s cubic-bezier(.3, .15, .2, 1) 0.9s both; /* a moment in the dark, then up from the bottom */
 }
 .sphere-float {
   position: relative;
@@ -389,7 +400,12 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   user-select: none;
   -webkit-user-drag: none;
 }
-.sphere-float .sphere-warm {
+/* sphere-2 is the picture from the first frame: the liquid canvas is made
+   from it, so the hand-over is invisible. sphere-1 (a slightly larger sphere)
+   only joins the old crossfade when WebGL is unavailable (.no-liquid). */
+.sphere-float .sphere-cool { opacity: 0; }
+.sphere.no-liquid .sphere-cool { opacity: 1; }
+.sphere.no-liquid .sphere-warm {
   animation: crossfade 8s ease-in-out infinite alternate;
 }
 
@@ -440,13 +456,24 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   0%, 100% { transform: translateY(0); }
   50%      { transform: translateY(4px); }
 }
+/* cards: wait for the sphere to settle (~2.4s), then pop up one at a time,
+   same speed each, 0.18s apart (delays in --d) */
 @keyframes piece-in {
-  from { opacity: 0; translate: 0 24px; }
+  from { opacity: 0; translate: 0 56px; }
   to   { opacity: 1; translate: 0 0; }
 }
-@keyframes piece-in-center {
-  from { opacity: 0; scale: 0.92; }
-  to   { opacity: 1; scale: 1; }
+/* sphere (and its glow): rises from the bottom first. Uses `transform`,
+   which stacks on top of the centring `translate: -50% -50%`. */
+/* visible almost immediately, low at the bottom edge, so you watch it rise */
+@keyframes sphere-rise {
+  0%   { opacity: 0; transform: translateY(42vh) scale(0.96); filter: brightness(0.5); }
+  12%  { opacity: 1; }
+  100% { opacity: 1; transform: translateY(0) scale(1); filter: none; }
+}
+/* glow stays off while the sphere rises, then fades in as it settles */
+@keyframes glow-in {
+  0%, 65% { opacity: 0; }
+  100%    { opacity: 1; }
 }
 @keyframes rise {
   from { opacity: 0; transform: translateY(14px); }
@@ -457,9 +484,10 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+    animation-delay: 0s !important; /* no staggered wait with nothing moving */
   }
   /* static fallback: the original sphere-2 image, nothing else */
-  .sphere-float .sphere-warm { opacity: 1; }
+  .sphere-float .sphere-warm { opacity: 1; animation: none; }
   .sphere-float .sphere-cool { visibility: hidden; }
 }
 
@@ -475,7 +503,7 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   .side-nav { display: none; }
 
   /* hero grows with its content instead of clipping it on short phones */
-  .hero { height: auto; min-height: 100vh; min-height: 100svh; padding-bottom: 84px; } /* room for EXPLORE under the collage */
+  .hero { height: auto; min-height: 100vh; min-height: 100svh; padding-bottom: 32px; }
   .hero-inner { height: auto; }
 
   /* same collage as desktop (every piece), scaled down and placed under the text.
@@ -488,7 +516,7 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
     aspect-ratio: 1000 / 820;
     margin: clamp(28px, 6vh, 56px) auto 0;
   }
-  .explore { bottom: 22px; }
+  .explore { display: none; }
 }
 
 
@@ -754,7 +782,7 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
 .pj-humanbond .pj-body { max-width: 68%; }
 /* buttons sit side by side, allowed past the text column so they never stack */
 .pj-humanbond .pj-actions { flex-wrap: nowrap; width: max-content; max-width: calc(100% / 0.68); }
-.pj-humanbond .pj-title-logo { display: none; } /* shown on small screens only */
+.pj-humanbond .pj-title-logo { display: none; }
 .pj-art--humanbond {
   right: 2%;
   top: 50%;
@@ -810,8 +838,8 @@ a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px;
   .pj-watcher, .pj-humanbond { padding: 20px 18px; }
   .pj-watcher .pj-body, .pj-humanbond .pj-body { max-width: none; }
   .pj-art--watcher { position: relative; top: auto; right: auto; transform: none; width: 50%; margin: 6px auto 0; }
-  .pj-art--humanbond { display: none; }
-  .pj-humanbond .pj-title-logo { display: block; }
+  /* same as Watcher: the logo art moves under the text, centred */
+  .pj-art--humanbond { position: relative; top: auto; right: auto; transform: rotate(-8deg); width: 38%; margin: 14px auto 4px; }
   .pj-humanbond .pj-actions { flex-wrap: wrap; width: auto; max-width: none; }
   .pj-award { position: static; margin-bottom: 10px; }
   .pj-award-text { white-space: normal; }

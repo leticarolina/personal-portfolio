@@ -142,17 +142,27 @@ void main() {
   vec2 disp = vec2(0.0);
   if (w > 0.0) {
     float t = u_time;
-    // domain-warped low-frequency simplex noise: big, slow, viscous folds
+    // Long sweeping bands, not small kinks: work in a frame aligned with the
+    // image's streaks (they run lower-left -> upper-right, ~30deg), stretch the
+    // noise along them, and keep frequencies very low with only a light warp.
+    vec2 along  = vec2(0.866, 0.5);
+    vec2 across = vec2(-0.5, 0.866);
+    vec2 a = vec2(dot(p, along), dot(p, across));
+    // smooth along the streaks, but changing across them, so neighbouring
+    // bands slide past each other (shear) - that's what reads as flowing
+    vec2 s = a * vec2(0.5, 1.7);
     vec2 q = vec2(
-      snoise(vec3(p * 0.85,                    t * 0.060)),
-      snoise(vec3(p * 0.85 + vec2(5.2, 1.3),   t * 0.060 + 11.0)));
+      snoise(vec3(s * 0.9,                  t * 0.060)),
+      snoise(vec3(s * 0.9 + vec2(5.2, 1.3), t * 0.060 + 11.0)));
     vec2 d = vec2(
-      snoise(vec3(p * 1.25 + q * 0.9,                  t * 0.095 + 3.1)),
-      snoise(vec3(p * 1.25 + q * 0.9 + vec2(8.3, 2.8), t * 0.095 + 7.4)));
-    // gentle circulation: tangential drift that sways back and forth
+      snoise(vec3(s + q * 0.35,                  t * 0.090 + 3.1)),
+      snoise(vec3(s + q * 0.35 + vec2(8.3, 2.8), t * 0.090 + 7.4)));
+    // slide mostly along the streaks, much less across them
+    vec2 flow = along * d.x + across * d.y * 0.35;
+    // slow circulation around the centre that sways back and forth
     vec2 tangent = vec2(-p.y, p.x);
     float sway = snoise(vec3(0.0, 0.0, t * 0.035 + 19.0));
-    disp = (d * 0.030 + tangent * sway * 0.018) * u_intensity * w * u_radius;
+    disp = (flow * 0.056 + tangent * sway * 0.026) * u_intensity * w * u_radius;
   }
 
   vec3 baseRgb = base.rgb / base.a;
@@ -390,13 +400,14 @@ void main() {
     if (gl || reduceMotion.matches) return;
     try {
       if (!img.complete || !img.naturalWidth) await img.decode();
-      if (!init()) return;
+      if (!init()) { host.classList.add("no-liquid"); return; } // no WebGL
       draw(); // first frame before revealing, so there's no blank flash
       host.classList.add("is-liquid");
       sync();
     } catch (err) {
       teardown();
       if (canvas) canvas.remove();
+      host.classList.add("no-liquid");
       console.warn("sphere-liquid: falling back to static image", err);
     }
   }
