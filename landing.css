@@ -350,7 +350,7 @@ body.theme-dark {
                   filter: none; }
 .p-hackathon    { width: 30%;   left: 42%;  top: 75%;   rotate: 3deg;  z-index: 14; --d: 2.40s; }
 .p-github       { width: 20%;   left: 40%;  top: 2%;    rotate: -6deg; z-index: 15; --d: 3.12s; }
-/* clickable collage pieces (GitHub, Experience → LinkedIn, Watcher + Hackathon → live app, X → Twitter, Polaroid → About) */
+/* clickable collage pieces (GitHub, Experience → LinkedIn, Watcher + Hackathon → live app, X → Twitter, Polaroid → About, Hedera card → ambassador profile) */
 a.piece img     { display: block; width: 100%; height: auto; }
 .p-watcher img  { border-radius: 12px; }
 a.piece:focus-visible { outline: 2px solid var(--lavender); outline-offset: 4px; border-radius: 8px; }
